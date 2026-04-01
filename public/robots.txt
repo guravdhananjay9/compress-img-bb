@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# Allow all crawlers
+Sitemap: https://busybeaverconstruction.com/sitemap.xml
+
+# Disallow specific files or directories if needed
+# Disallow: /admin/
+# Disallow: /private/ 

@@ -1,26 +1,130 @@
+@import url('https://fonts.googleapis.com/css2?family=Satisfy&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@500&display=swap');
+
+/* Tailwind v4 Imports */
 @import "tailwindcss";
+@config "../../tailwind.config.ts";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --primary-font-family: 'Satisfy', cursive;
+    --secondary-font-family: 'Roboto Slab', serif;
+    --typography-text-font-family: 'Libre Franklin', sans-serif;
+    --typography-accent-font-family: 'Roboto', sans-serif;
+    --foreground-rgb: 51, 51, 51;
+    --background-rgb: 255, 255, 255;
+    --busy-green: 89, 184, 71;
+    --beaver-green: 93, 184, 72;
+    --beaver-red: 247, 17, 59;
+    --header-green: 93, 184, 72;
+    --header-red: 247, 17, 59;
+    --dark-section: 34, 34, 34;
+  }
+
+  body {
+    color: rgb(var(--foreground-rgb));
+    background: rgb(var(--background-rgb));
+    font-family: var(--typography-text-font-family);
+    font-weight: 400;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--secondary-font-family);
+    font-weight: 400;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .container {
+    @apply px-4 max-w-[1150px] mx-auto;
+  }
+
+  .header-container {
+    @apply py-2;
+  }
+  
+  .btn-primary {
+    @apply bg-beaver-green text-white px-5 py-2 font-semibold uppercase text-sm tracking-wider hover:brightness-110 transition-all inline-block rounded;
+  }
+  
+  .section-title {
+    @apply text-2xl md:text-3xl font-bold mb-8 text-center uppercase tracking-wide text-text-dark;
+  }
+  
+  .section-padding {
+    @apply py-12 md:py-16;
+  }
+  
+  .feature-icon {
+    @apply w-16 h-16 flex items-center justify-center mx-auto mb-4;
+  }
+  
+  .text-shadow {
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+  }
+
+  .section-light {
+    @apply bg-white text-text-dark;
+  }
+
+  .section-medium {
+    @apply bg-light-gray text-text-dark;
+  }
+
+  .section-dark {
+    @apply bg-dark-section text-white;
+  }
+  
+  .font-primary {
+    font-family: var(--primary-font-family);
+    font-weight: normal;
+    font-style: normal;
+  }
+  
+  .font-secondary {
+    font-family: var(--secondary-font-family);
+    font-weight: 400;
+  }
+  
+  .font-text {
+    font-family: var(--typography-text-font-family);
+    font-weight: 400;
+  }
+  
+  .font-accent {
+    font-family: var(--typography-accent-font-family);
+    font-weight: 500;
+  }
+
+  .font-script {
+    font-family: var(--primary-font-family);
+    font-weight: normal;
+  }
+
+  .btn-outline {
+    @apply border-2 border-white text-white px-5 py-2 font-semibold uppercase text-sm tracking-wider hover:bg-white hover:text-gray-800 transition-all inline-block;
+  }
+  
+  .btn-white {
+    @apply bg-white text-text-dark px-5 py-2 font-semibold uppercase text-sm tracking-wider hover:bg-gray-100 transition-all inline-block;
+  }
+  
+  .mobile-menu {
+    transform-origin: top;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  }
+  
+  .mobile-menu nav {
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+  
+  .mobile-menu.max-h-\[500px\] nav {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.1s;
+  }
 }
